@@ -5,7 +5,7 @@
   "start_url": "/",
   "display": "standalone",
   "background_color": "#f9fafb",
-  "theme_color": "#7c3aed",
+  "theme_color": "#FFFFFF",
   "orientation": "any",
   "categories": ["utilities", "productivity"],
   "lang": "zh-CN",
