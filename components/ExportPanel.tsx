@@ -33,11 +33,11 @@ export default function ExportPanel({ pattern, palette }: Props) {
           fileName: fname,
           data: base64,
         });
-        setMessage('已保存到手机相册');
+        setMessage('已保存到手机相册 嘻嘻');
       } else {
         const blob = await canvasToBlob(canvas);
         downloadBlob(blob, fname);
-        setMessage('图纸已导出');
+        setMessage('您的图纸已导出');
       }
     } catch {
       setMessage('保存失败，请重试');
@@ -49,7 +49,7 @@ export default function ExportPanel({ pattern, palette }: Props) {
   return (
     <div className="flex items-center gap-2">
       <Button onClick={handleExport} disabled={exporting} className="bg-emerald-600 text-white hover:bg-emerald-700 disabled:opacity-60">
-        {exporting ? `正在导出 ${progress}%` : '保存图纸'}
+        {exporting ? `努力保存ing ${progress}%` : '点我保存哦'}
       </Button>
       {message && <span className="text-xs text-emerald-600">{message}</span>}
     </div>
