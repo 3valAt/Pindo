@@ -247,6 +247,39 @@ html { scroll-behavior: smooth; }
 @keyframes focus-complete-pop { 0%{transform:scale(0.8);opacity:0} 60%{transform:scale(1.1)} 100%{transform:scale(1);opacity:1} }
 .animate-complete-pop { animation: focus-complete-pop 0.5s ease-out both; }
 
+/* 点击：星光流星尾巴 */
+.click-meteor {
+  position: fixed;
+  z-index: 40;
+  pointer-events: none;
+  animation: meteor-fly 0.9s cubic-bezier(0.16, 0.84, 0.44, 1) forwards;
+}
+.click-meteor-core {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: radial-gradient(circle, #ffffff 0%, hsl(var(--h) 100% 82%) 45%, hsl(var(--h) 100% 70% / 0) 75%);
+  box-shadow: 0 0 8px 2px hsl(var(--h) 100% 78% / 0.9), 0 0 20px 6px hsl(var(--h) 100% 70% / 0.45);
+}
+.click-meteor-tail {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 72px;
+  height: 2px;
+  margin-top: -1px;
+  transform-origin: 0 50%;
+  transform: rotate(calc(var(--a) + 180deg));
+  border-radius: 9999px;
+  background: linear-gradient(90deg, hsl(var(--h) 100% 80% / 0.95), hsl(var(--h) 100% 80% / 0));
+  filter: blur(0.5px);
+}
+@keyframes meteor-fly {
+  0% { transform: translate(0, 0) scale(1); opacity: 1; }
+  70% { opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) scale(0.45); opacity: 0; }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

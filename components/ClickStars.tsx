@@ -1,13 +1,22 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import type { CSSProperties } from 'react';
 
 const INTERACTIVE = 'button, a, input, select, textarea, label, [role="button"], [role="slider"], [role="switch"], [role="dialog"]';
 
-type Burst = { id: number; x: number; y: number };
+type Meteor = {
+  id: number;
+  x: number;
+  y: number;
+  angle: number;
+  distance: number;
+  size: number;
+  hue: number;
+};
 
 export default function ClickStars() {
-  const [bursts, setBursts] = useState<Burst[]>([]);
+  const [meteors, setMeteors] = useState<Meteor[]>([]);
   const [showMessage, setShowMessage] = useState(false);
   const blankClicks = useRef(0);
   const nextId = useRef(0);
@@ -26,11 +35,19 @@ export default function ClickStars() {
         }
       }
       const id = nextId.current++;
-      const { clientX: x, clientY: y } = event;
-      setBursts(prev => [...prev, { id, x, y }]);
+      const meteor: Meteor = {
+        id,
+        x: event.clientX,
+        y: event.clientY,
+        angle: Math.random() * 360,
+        distance: 46 + Math.random() * 40,
+        size: 5 + Math.random() * 3,
+        hue: [45, 40, 50, 205, 280][Math.floor(Math.random() * 5)],
+      };
+      setMeteors(prev => [...prev, meteor]);
       window.setTimeout(() => {
-        setBursts(prev => prev.filter(b => b.id !== id));
-      }, 700);
+        setMeteors(prev => prev.filter(m => m.id !== id));
+      }, 950);
     };
     window.addEventListener('click', handleClick);
     return () => window.removeEventListener('click', handleClick);
@@ -38,16 +55,25 @@ export default function ClickStars() {
 
   return (
     <>
-      {bursts.map(b => (
-        <span
-          key={b.id}
-          style={{ left: b.x - 14, top: b.y - 14 }}
-          className="pointer-events-none fixed z-40 animate-ping text-3xl leading-none"
-          aria-hidden
-        >
-          ⭐
-        </span>
-      ))}
+      {meteors.map(m => {
+        const rad = (m.angle * Math.PI) / 180;
+        const style = {
+          left: `${m.x - m.size / 2}px`,
+          top: `${m.y - m.size / 2}px`,
+          width: `${m.size}px`,
+          height: `${m.size}px`,
+          '--dx': `${Math.cos(rad) * m.distance}px`,
+          '--dy': `${Math.sin(rad) * m.distance}px`,
+          '--a': `${m.angle}deg`,
+          '--h': String(m.hue),
+        } as unknown as CSSProperties;
+        return (
+          <span key={m.id} className="click-meteor" style={style} aria-hidden>
+            <span className="click-meteor-tail" />
+            <span className="click-meteor-core" />
+          </span>
+        );
+      })}
       {showMessage && (
         <div
           role="dialog"

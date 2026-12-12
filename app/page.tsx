@@ -401,7 +401,7 @@ export default function Home() {
   }, []);
 
   return (
-    <main className="min-h-screen bg-[#e0edfb] text-gray-900 pt-[env(safe-area-inset-top)] pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+    <main className="min-h-screen bg-[#f7f4ee] text-gray-900 pt-[env(safe-area-inset-top)] pb-[max(1.25rem,env(safe-area-inset-bottom))]">
       <ClickStars />
       <div className="mx-auto max-w-[1500px] px-3 py-3.5 sm:px-5 sm:py-5">
         <header className="mb-4 sm:mb-5 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 border-b border-gray-200 pb-3.5 sm:pb-4">
