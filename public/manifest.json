@@ -1,6 +1,6 @@
 {
   "name": "Pindo 拼豆图纸生成器",
-  "short_name": "F的拼豆专属",
+  "short_name": "为F拼豆而生",
   "description": "本地拼豆图纸生成器",
   "start_url": "/",
   "display": "standalone",
