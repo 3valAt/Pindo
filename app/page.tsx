@@ -406,10 +406,10 @@ export default function Home() {
       <div className="mx-auto max-w-[1500px] px-3 py-3.5 sm:px-5 sm:py-5">
         <header className="mb-4 sm:mb-5 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 border-b border-gray-200 pb-3.5 sm:pb-4">
           <div>
-            <h1 className="text-xl sm:text-2xl font-bold tracking-tight">Pindo 拼豆图纸生成器</h1>
+            <h1 className="text-xl sm:text-2xl font-bold tracking-tight">F专属 拼豆图纸小工具</h1>
             <p className="mt-1 text-xs sm:text-sm text-gray-500">上传图片生成图纸，或识别已有无色号拼豆图纸并补全网格、色号和用量统计。</p>
             <div className="mt-2 sm:mt-3 flex flex-wrap gap-x-4 gap-y-0.5 text-xs sm:text-sm font-medium text-pink-600">
-              <p>本软件由金毛狗妹饲养员免费提供</p>
+              <p>本软件专供F同学拼豆使用</p>
               <p>作者QQ：3415388638</p>
             </div>
           </div>
