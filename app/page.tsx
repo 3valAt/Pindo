@@ -407,9 +407,9 @@ export default function Home() {
         <header className="mb-4 sm:mb-5 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 border-b border-gray-200 pb-3.5 sm:pb-4">
           <div>
             <h1 className="text-xl sm:text-2xl font-bold tracking-tight">欢迎光临fwr的拼豆网站</h1>
-            <p className="mt-1 text-xs sm:text-sm text-gray-500">我的功能有 ①图片生成图纸 ②识别无色号拼豆图纸补全网格、色号、用量统计</p>
+            <p className="mt-1 text-xs sm:text-sm text-gray-500">上传图片生成图纸，或识别已有无色号拼豆图纸并补全网格、色号和用量统计。</p>
             <div className="mt-2 sm:mt-3 flex flex-wrap gap-x-4 gap-y-0.5 text-xs sm:text-sm font-medium text-pink-600">
-              <p>本软件全权归F同学所有</p>
+              <p>本软件供F所有</p>
             </div>
           </div>
           {pattern && (
